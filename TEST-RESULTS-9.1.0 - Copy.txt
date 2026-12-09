@@ -1,0 +1,7 @@
+NOIZ MACHINE 9.1.0 — local verification
+Environment: Node v22.16.0 (production Dockerfile remains Node 24).
+
+npm run check: PASS (existing backend + new backend/browser JS syntax).
+npm test: PASS (239 tests, 0 failed, 0 skipped). Includes 232 existing tests and 7 new Live Studio tests covering Suno link validation, LRC parsing, authorization, one-time codes, voice filtering, moderation, quotas, automatic/closed modes, Fight Club lockout, private metadata, HTTP routes, session isolation and cross-origin controls.
+
+Full browser navigation smoke test: not completed because sandbox Chromium policy blocked page navigation (ERR_BLOCKED_BY_ADMINISTRATOR). HTTP integration tests pass; visual browser rendering and live Discord/Render testing remain required. No Discord bot token or actual Render service access used.

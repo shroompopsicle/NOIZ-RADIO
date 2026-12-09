@@ -1,0 +1,13 @@
+FAKE IT RADIO 9.0.0 / Fight Club Core 1.0 — local build validation
+Node v22.16.0 (deployment Dockerfile retains Node 24)
+Syntax check: PASS (all original entrypoints and four new Fight Club modules)
+Node test suite: 232 passed, 0 failed (222 existing + 10 new).
+New tests cover permission rules, submission limits, duplicates, withdrawal,
+playback phase transitions, vote eligibility, stale controls, one vote,
+quorum and ties, bracket advancement, persistence/restart recovery, media
+scope/defaults, public panel anonymity, interrupted tracks, media upload
+validation and FFprobe inspection of actual PNG data.
+Live runtime test: NOT PERFORMED. No Discord credentials, Render access or
+installed Discord packages in sandbox. Offline npm install failed ENOTCACHED.
+No changes made to user's GitHub repository, Discord server or Render service.
+Run the smoke test in INSTALL-9.0.0-FIGHT-CLUB.txt before a public event.

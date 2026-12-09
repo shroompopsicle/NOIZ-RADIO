@@ -1,0 +1,27 @@
+{
+  "name": "fake-it-radio",
+  "version": "10.0.3",
+  "private": true,
+  "type": "module",
+  "description": "NOIZ MACHINE 10.0.3 \u2014 Reference Audio & playback diagnostics + Broadcast Network + Fight Club",
+  "engines": {
+    "node": ">=24.17.0"
+  },
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check src/prefetch.mjs && node --check src/artwork.mjs && node --check src/index.mjs && node --check src/suno.mjs && node --check src/audio.mjs && node --check src/audio-dsp.mjs && node --check src/opus-quality.mjs && node --check src/suno-authorized.mjs && node --check src/youtube.mjs && node --check src/links.mjs && node --check src/visualizer.mjs && node --check src/studio-server.mjs && node --check src/library.mjs && node --check src/song-likes.mjs && node --check src/top-songs.mjs && node --check src/panel-interaction.mjs && node --check src/staff-permissions.mjs && node --check src/queue.mjs && node --check src/queue-priority.mjs && node --check src/song-privacy.mjs && node --check src/skip-policy.mjs && node --check src/station.mjs && node --check src/view.mjs && node --check src/now-playing.mjs && node --check src/themes.mjs && node --check src/paging.mjs && node --check src/registered.mjs && node --check src/diagnostics.mjs && node --check src/queue-actions.mjs && node --check src/queue-selection.mjs && node --check src/queue-manager.mjs && node --check src/toolbox.mjs && node --check src/live-state.mjs && node --check src/activity-auth.mjs && node --check activity/activity-client.mjs && node --check broadcast/broadcast.js && node --check studio/studio.js && node --check src/private-views.mjs && node --check src/suno-animation.mjs && node --check src/panel-video.mjs && node --check src/panel-media-payload.mjs && node --check src/community-charts.mjs && node --check src/queue-estimate.mjs && node --check src/song-vibes.mjs && node --check src/fight-core.mjs && node --check src/fight-media.mjs && node --check src/fight-audio.mjs && node --check src/fight-club.mjs && node --check src/live-studio.mjs && node --check live-studio/common.js && node --check live-studio/show.js && node --check live-studio/host.js && node --check src/broadcast-network.mjs",
+    "build:activity": "esbuild activity/activity-client.mjs --bundle --platform=browser --target=es2022 --format=iife --minify --outfile=activity/activity.bundle.js"
+  },
+  "dependencies": {
+    "discord.js": "14.27.0",
+    "@discordjs/voice": "0.19.2",
+    "@discordjs/opus": "0.10.0",
+    "@discord/embedded-app-sdk": "2.5.0",
+    "esbuild": "0.28.2"
+  },
+  "allowScripts": {
+    "@discordjs/opus@0.10.0": true,
+    "esbuild@0.28.2": true
+  }
+}

@@ -1,0 +1,252 @@
+
+> fake-it-radio@10.0.2 check
+> node --check src/prefetch.mjs && node --check src/artwork.mjs && node --check src/index.mjs && node --check src/suno.mjs && node --check src/audio.mjs && node --check src/audio-dsp.mjs && node --check src/suno-authorized.mjs && node --check src/youtube.mjs && node --check src/links.mjs && node --check src/visualizer.mjs && node --check src/studio-server.mjs && node --check src/library.mjs && node --check src/song-likes.mjs && node --check src/top-songs.mjs && node --check src/panel-interaction.mjs && node --check src/staff-permissions.mjs && node --check src/queue.mjs && node --check src/queue-priority.mjs && node --check src/song-privacy.mjs && node --check src/skip-policy.mjs && node --check src/station.mjs && node --check src/view.mjs && node --check src/now-playing.mjs && node --check src/themes.mjs && node --check src/paging.mjs && node --check src/registered.mjs && node --check src/diagnostics.mjs && node --check src/queue-actions.mjs && node --check src/queue-selection.mjs && node --check src/queue-manager.mjs && node --check src/toolbox.mjs && node --check src/live-state.mjs && node --check src/activity-auth.mjs && node --check activity/activity-client.mjs && node --check broadcast/broadcast.js && node --check studio/studio.js && node --check src/private-views.mjs && node --check src/suno-animation.mjs && node --check src/panel-video.mjs && node --check src/panel-media-payload.mjs && node --check src/community-charts.mjs && node --check src/queue-estimate.mjs && node --check src/song-vibes.mjs && node --check src/fight-core.mjs && node --check src/fight-media.mjs && node --check src/fight-audio.mjs && node --check src/fight-club.mjs && node --check src/live-studio.mjs && node --check live-studio/common.js && node --check live-studio/show.js && node --check live-studio/host.js && node --check src/broadcast-network.mjs
+
+
+> fake-it-radio@10.0.2 test
+> node --test test/*.test.mjs
+
+TAP version 13
+# Subtest: only explicitly named video cover fields are accepted; full song video and hostile hosts are ignored
+ok 1 - only explicitly named video cover fields are accepted; full song video and hostile hosts are ignored
+  ---
+  duration_ms: 1.099499
+  type: 'test'
+  ...
+# Subtest: Suno resolves distinct audio, cover animation and full video without fetching video bytes
+ok 2 - Suno resolves distinct audio, cover animation and full video without fetching video bytes
+  ---
+  duration_ms: 20.627816
+  type: 'test'
+  ...
+# Subtest: oversized, corrupt, and cancelled source falls back without encoding
+ok 3 - oversized, corrupt, and cancelled source falls back without encoding
+  ---
+  duration_ms: 1.950185
+  type: 'test'
+  ...
+# Subtest: converted image cached on replay and byte cap applies
+ok 4 - converted image cached on replay and byte cap applies
+  ---
+  duration_ms: 1.046742
+  type: 'test'
+  ...
+# Subtest: animated image uses the original artwork slot and stays attached; static fallback and no lyric video links
+ok 5 - animated image uses the original artwork slot and stays attached; static fallback and no lyric video links
+  ---
+  duration_ms: 3.022653
+  type: 'test'
+  ...
+# Subtest: real ffmpeg conversion produces a looping GIF and rejects a long MP4
+ok 6 - real ffmpeg conversion produces a looping GIF and rejects a long MP4
+  ---
+  duration_ms: 780.61297
+  type: 'test'
+  ...
+# Subtest: bad API URL cannot mask valid OG or alternate cover, and image hosts are constrained
+ok 7 - bad API URL cannot mask valid OG or alternate cover, and image hosts are constrained
+  ---
+  duration_ms: 1.697465
+  type: 'test'
+  ...
+# Subtest: resolver returns alternate art and no duplicate public playback resolution hint
+ok 8 - resolver returns alternate art and no duplicate public playback resolution hint
+  ---
+  duration_ms: 19.399911
+  type: 'test'
+  ...
+# Subtest: failed or HTML cover falls through to valid image and success is cached
+ok 9 - failed or HTML cover falls through to valid image and success is cached
+  ---
+  duration_ms: 2.567268
+  type: 'test'
+  ...
+# Subtest: failed image is not permanently cached; oversized or non-image data rejected
+ok 10 - failed image is not permanently cached; oversized or non-image data rejected
+  ---
+  duration_ms: 1.577388
+  type: 'test'
+  ...
+# Subtest: cache has byte bound and expiry
+ok 11 - cache has byte bound and expiry
+  ---
+  duration_ms: 1.617578
+  type: 'test'
+  ...
+# Subtest: library keeps old cover on incomplete metadata refresh
+ok 12 - library keeps old cover on incomplete metadata refresh
+  ---
+  duration_ms: 0.380957
+  type: 'test'
+  ...
+# Subtest: attachment is uploaded once, retained during edit, and uploaded anew when moved
+ok 13 - attachment is uploaded once, retained during edit, and uploaded anew when moved
+  ---
+  duration_ms: 2.711199
+  type: 'test'
+  ...
+# Subtest: interaction never references a file not yet uploaded; old-track artwork cannot leak into new track
+ok 14 - interaction never references a file not yet uploaded; old-track artwork cannot leak into new track
+  ---
+  duration_ms: 0.730268
+  type: 'test'
+  ...
+# Subtest: artwork off, drawer, and Fight Club do not trigger new file uploads
+ok 15 - artwork off, drawer, and Fight Club do not trigger new file uploads
+  ---
+  duration_ms: 4.438035
+  type: 'test'
+  ...
+# Subtest: Now Playing uses own attachment; private share link stays hidden
+ok 16 - Now Playing uses own attachment; private share link stays hidden
+  ---
+  duration_ms: 3.135889
+  type: 'test'
+  ...
+# Subtest: explicit public audio is preferred to a full-song MP4
+ok 17 - explicit public audio is preferred to a full-song MP4
+  ---
+  duration_ms: 7.891498
+  type: 'test'
+  ...
+# Subtest: FFT finds distinct bass and treble bins; silence is zero
+ok 18 - FFT finds distinct bass and treble bins; silence is zero
+  ---
+  duration_ms: 11.318284
+  type: 'test'
+  ...
+# Subtest: PCM tap preserves bytes across irregular chunks and emits finite FFT bands
+ok 19 - PCM tap preserves bytes across irregular chunks and emits finite FFT bands
+  ---
+  duration_ms: 25.124899
+  type: 'test'
+  ...
+# Subtest: estimate strips bracket directions, keeps multilingual lines and bounds times; invalid word timestamps rejected
+ok 20 - estimate strips bracket directions, keeps multilingual lines and bounds times; invalid word timestamps rejected
+  ---
+  duration_ms: 0.856754
+  type: 'test'
+  ...
+# Subtest: lyrics and presets survive restart; media is limited to supported types and bounded slots
+ok 21 - lyrics and presets survive restart; media is limited to supported types and bounded slots
+  ---
+  duration_ms: 8.140864
+  type: 'test'
+  ...
+# Subtest: Suno lyric resolver accepts timed metadata, rejects explicitly private songs
+ok 22 - Suno lyric resolver accepts timed metadata, rejects explicitly private songs
+  ---
+  duration_ms: 3.123061
+  type: 'test'
+  ...
+# Subtest: provider request uses bearer token, fixed configured HTTPS endpoint and validated timed words
+ok 23 - provider request uses bearer token, fixed configured HTTPS endpoint and validated timed words
+  ---
+  duration_ms: 0.638104
+  type: 'test'
+  ...
+# Subtest: automatic lyrics require show-wide consent, fetch once, and restore cached lines on replay
+ok 24 - automatic lyrics require show-wide consent, fetch once, and restore cached lines on replay
+  ---
+  duration_ms: 11.202333
+  type: 'test'
+  ...
+# Subtest: late lyric fetch cannot populate another track
+ok 25 - late lyric fetch cannot populate another track
+  ---
+  duration_ms: 12.639173
+  type: 'test'
+  ...
+# Subtest: presets, talk-over, countdown, spotlight, history, dedications and reactions respect Fight Club
+ok 26 - presets, talk-over, countdown, spotlight, history, dedications and reactions respect Fight Club
+  ---
+  duration_ms: 5.299325
+  type: 'test'
+  ...
+# Subtest: host-only media route protects uploads and rejects access during Fight Club
+ok 27 - host-only media route protects uploads and rejects access during Fight Club
+  ---
+  duration_ms: 88.656305
+  type: 'test'
+  ...
+# Subtest: Fight Club Media Studio supplied hotfix creates unique custom IDs for all four scope/category combinations
+ok 28 - Fight Club Media Studio supplied hotfix creates unique custom IDs for all four scope/category combinations
+  ---
+  duration_ms: 10.268939
+  type: 'test'
+  ...
+# Subtest: chat only accepts a single valid Suno URL, strips tracking and rejects other providers
+ok 29 - chat only accepts a single valid Suno URL, strips tracking and rejects other providers
+  ---
+  duration_ms: 1.609305
+  type: 'test'
+  ...
+# Subtest: LRC parses multilingual lines, repeated timestamps, sorting and instrumental gaps
+ok 30 - LRC parses multilingual lines, repeated timestamps, sorting and instrumental gaps
+  ---
+  duration_ms: 1.529458
+  type: 'test'
+  ...
+# Subtest: only authorized connected hosts may start; code one use, replacement and revocation
+ok 31 - only authorized connected hosts may start; code one use, replacement and revocation
+  ---
+  duration_ms: 2.597251
+  type: 'test'
+  ...
+# Subtest: moderated chat uses original requester quota and rejects unrelated chats/bots/nonlisteners/private links
+ok 32 - moderated chat uses original requester quota and rejects unrelated chats/bots/nonlisteners/private links
+  ---
+  duration_ms: 3.841191
+  type: 'test'
+  ...
+# Subtest: automatic and closed modes, and approval rechecks requester voice
+ok 33 - automatic and closed modes, and approval rechecks requester voice
+  ---
+  duration_ms: 1.315666
+  type: 'test'
+  ...
+# Subtest: manual lyrics are track-specific even for consecutive Auto DJ id=0, and privacy/lockout is enforced
+ok 34 - manual lyrics are track-specific even for consecutive Auto DJ id=0, and privacy/lockout is enforced
+  ---
+  duration_ms: 2.003682
+  type: 'test'
+  ...
+# Subtest: HTTP host API rejects public requests and cross-origin actions; session can operate but cannot access admin APIs
+ok 35 - HTTP host API rejects public requests and cross-origin actions; session can operate but cannot access admin APIs
+  ---
+  duration_ms: 87.169408
+  type: 'test'
+  ...
+# Subtest: claim a still-downloading prefetch without discarding or re-downloading it
+ok 36 - claim a still-downloading prefetch without discarding or re-downloading it
+  ---
+  duration_ms: 1.085779
+  type: 'test'
+  ...
+# Subtest: discard pending prefetch cleans eventual result exactly once
+ok 37 - discard pending prefetch cleans eventual result exactly once
+  ---
+  duration_ms: 0.311526
+  type: 'test'
+  ...
+# Subtest: discard ready prefetch cleans once even if called twice
+ok 38 - discard ready prefetch cleans once even if called twice
+  ---
+  duration_ms: 1.501968
+  type: 'test'
+  ...
+# Subtest: skip aborts claimed pending job; metadata mutation cannot overwrite original queue entry
+ok 39 - skip aborts claimed pending job; metadata mutation cannot overwrite original queue entry
+  ---
+  duration_ms: 0.435767
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 911.877645

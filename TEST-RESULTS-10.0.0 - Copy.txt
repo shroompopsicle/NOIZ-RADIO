@@ -1,0 +1,31 @@
+NOIZ MACHINE 10.0.0 — Broadcast Network | Local verification
+
+Node v22.16.0 in test environment; deployment Dockerfile uses Node 24.
+JavaScript syntax check: PASS
+Node test suite: 250 passed, 0 failed (239 retained + 11 new)
+Python alignment algorithm tests: 3 passed, 0 failed
+Browser DOM smoke: PASS for packaged host and broadcast UI with mocked API data. Screenshots are simulated. Actual HTTP browser navigation was blocked by the environment; real Discord/Render not tested.
+Fight Club Media Studio: supplied replacement src/fight-club.mjs matches byte-for-byte; custom IDs unique in all four scope/category combinations.
+Original Suno source and native DSP hash regression tests: PASS.
+Not tested: Docker image build, remote services, actual Suno metadata availability, model download/inference, live voice playback/stream delay, video codec compatibility. Optional aligner requires deployment and model resources.
+
+NODE OUTPUT SUMMARY
+1..250
+# tests 250
+# suites 0
+# pass 250
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2068.620988
+
+PYTHON
+test_hosts (test_aligner.Tests.test_hosts) ... ok
+test_timed_words (test_aligner.Tests.test_timed_words) ... ok
+test_unreliable (test_aligner.Tests.test_unreliable) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
