@@ -1,0 +1,12 @@
+# Isolated local evaluation. Do not deploy this folder to Render or expose it publicly.
+services:
+  lavalink-lab:
+    image: ghcr.io/lavalink-devs/lavalink:4.2.2
+    restart: "no"
+    environment:
+      LAVALINK_SERVER_PASSWORD: ${LAVALINK_PASSWORD:?Create .env with a strong LAVALINK_PASSWORD}
+      _JAVA_OPTIONS: "-Xmx768m"
+    volumes:
+      - ./application.yml:/opt/Lavalink/application.yml:ro
+    ports:
+      - "127.0.0.1:2333:2333"

@@ -1,0 +1,96 @@
+FAKE IT RADIO 9.0.0 | NOIZ FIGHT CLUB CORE 1.0
+================================================
+This is a full replacement source package based on your supplied 8.9.6 ZIP.
+The existing Discord bot, token, Render service and radio station data are retained.
+
+BEFORE INSTALLING
+1. Back up the GitHub repository/working 8.9.6 source and your persistent Render disk.
+2. Confirm DATA_DIR points at a persistent disk (usually /data). Fight Club stores
+   its JSON and media files there. An ephemeral disk cannot retain permanent results.
+3. Ensure free disk space: up to 400 MiB for custom media, plus your existing radio data.
+4. Unzip this package and copy ALL project files into the existing GitHub repo.
+   Include src/, fight-assets/, Dockerfile and package.json. Do not upload secrets or
+   replace the existing Render DATA_DIR. Commit/push and let Render redeploy.
+5. Check the log for FAKE IT RADIO 9.0.0 online and successful guild command registration.
+   The existing Dockerfile builds Node 24, Discord.js, voice/Opus and FFmpeg.
+   No new bot, separate hosting service or additional environment variable is required.
+
+DISCORD SETUP
+6. Create these channels (or select existing ones):
+   #fight-club, #submit-your-track, #the-arena, #hall-of-fame, THE BATTLE ARENA (voice).
+   Optional: create a FIGHT CLUB HOST role; assign only to trusted event hosts.
+   Members should be able to view the public text channels, use application commands,
+   and connect to the arena. They need not be allowed to send ordinary chat messages.
+   Bot: View Channel, Send Messages, Embed Links, Attach Files, Read Message History,
+   Connect and Speak. Keep the bot role's existing radio permissions.
+7. As owner/Administrator run /fightclub setup:
+   arena=#the-arena, voice=THE BATTLE ARENA, submissions=#submit-your-track,
+   hall=#hall-of-fame, host=FIGHT CLUB HOST (optional), announcements=#fight-club (optional).
+8. Run /fightclub host, select Publish panels. This posts buttons for private entries,
+   results and host controls. Re-run /panel in your ordinary radio text channel to
+   refresh the player if necessary (while connected to the radio voice channel).
+
+MEDIA STUDIO
+9. /fightclub host > Media studio > Server defaults > Graphics or Music / cues.
+   Choose any slot > Upload / replace > choose a file > Submit. Use Preview to see it
+   and Reset override to fall back to the bundled artwork (or unset if none).
+   The This battle tab appears after registration closes; it overrides defaults
+   for only the currently selected match. Overrides persist across restarts.
+   Audio cues are optional. Upload your own authorized MP3/M4A/WAV/AAC/OGG/FLAC.
+   Graphics accept PNG, JPEG, GIF, WebP, MP4 or WebM. Max 8 MiB per file, 400 MiB
+   aggregate stored custom files. Audio 0.2–180s; video max 120s, 4096px max.
+   GIFs display as images subject to Discord autoplay settings; MP4/WebM appear as
+   attached media. PFP is an embed thumbnail, not a change to anyone's account avatar.
+   Pink/Blue/Host portraits and all announcement images are editable.
+   Emoji and sticker files may be previewed and manually installed in Server Settings;
+   the bot does not grant itself Manage Guild Expressions or auto-install them.
+
+FIRST BATTLE (use two trusted testers and at least two additional listeners)
+10. Host > Settings: set voting window, quorum, and voice-only mode. Default 90s,
+    2 votes minimum, full-track arena presence required.
+11. New tournament > name GENESIS TEST > capacity 2 (or 4/8/16/32).
+12. Members use /fightclub submit or Submit track. Enter Suno link and YES for rights;
+    specify YES/NO for revealing the link. Track metadata is resolved privately.
+    Members can use /fightclub entry to replace or withdraw during registration.
+13. Host > Entries (private) verifies contenders. Close entries generates a random
+    single-elimination bracket. Entry count must be 2/4/8/16/32; a smaller power of two
+    than capacity is permitted. Host > Bracket shows progress without upcoming names.
+14. Host > Join arena. Normal radio pauses; a manually requested current song is
+    requeued at the front and will restart from the beginning when radio returns.
+    Existing queue/settings remain. The radio bot cannot serve both voice rooms at once.
+15. Host > Media studio > This battle to tailor the round artwork/cues if desired.
+16. Host > Introduction posts the GIF. Play custom cue > Introduction music if uploaded.
+17. Play Pink A; wait for the public TRACK A COMPLETE announcement. Refresh the host
+    panel. Play Blue B and wait. You may manually play corner intro cues before tracks.
+    Pause/resume/stop are host controls; a stopped or failed song MUST be replayed.
+18. Open voting. Members vote using private-confirmation buttons. Contestants cannot
+    vote in their own battle. Individual votes and live totals stay hidden. Voting
+    closes automatically on deadline or manually via Close voting. In a tie or below
+    quorum, reopen voting or select Replay tie to hear both tracks again.
+19. Reveal & result publishes the permitted artist/track details, score and winner;
+    stores result before posting, advances bracket, and posts Hall of Fame record.
+    Next battle advances to next match. The final automatically crowns a champion and
+    restores normal radio; you can also End session manually without cancelling bracket.
+20. Results / repost can republish the latest stored result if Discord posting failed.
+    /fightclub results shows the 12 latest battle results (all remain in state.json).
+
+RECOVERY AND SAFETY
+- If the bot restarts during a performance, the track is marked unheard and must be
+  replayed. Closed/open votes and all results are durable; expired votes close on boot.
+  Rejoin the arena from Host control to continue. Normal radio may auto-rejoin on boot.
+- Private submissions are visible to the submitting member and trusted hosts, not the
+  audience. Host can see link and Discord ID. Disk/server administrators can read data.
+  Reveal hides links where the creator opts out or radio marks the track private.
+- Blind playback excludes battle tracks from radio queue/history/library/like charts.
+  It cannot prevent people recognizing songs or seeing previously published metadata.
+  Later rounds reuse tracks and may be recognized after a previous reveal.
+- The bot uses normal Discord messages, embeds, buttons, select menus, upload modals.
+  It does not create a livestream, change account avatars or play video inside voice.
+- If deployment has an issue, restore 8.9.6 source and redeploy; do NOT delete your
+  persistent disk. Keep the new fight-club-* folder for future recovery.
+
+TEST STATUS
+Local Node syntax checks + unit/regression tests passed. The actual Discord voice,
+interaction upload modal and Render deploy require your live smoke test; Discord
+packages could not be installed from the offline cache in this build environment.
+See TEST-RESULTS-9.0.0.txt and RELEASE-NOTES-9.0.0.md.

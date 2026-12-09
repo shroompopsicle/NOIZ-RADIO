@@ -1,0 +1,20 @@
+server:
+  port: 2333
+lavalink:
+  server:
+    password: ${LAVALINK_SERVER_PASSWORD}
+    sources:
+      youtube: false
+  plugins:
+    - dependency: "dev.lavalink.youtube:youtube-plugin:1.18.2"
+      snapshot: false
+plugins:
+  youtube:
+    enabled: true
+    allowSearch: false
+    allowDirectVideoIds: true
+    clients:
+      - WEB
+logging:
+  level:
+    root: INFO

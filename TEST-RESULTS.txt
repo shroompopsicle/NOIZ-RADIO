@@ -1,0 +1,5 @@
+FAKE IT RADIO 8.6.1 — SUNO-ONLY REQUEST HOTFIX
+Source: user-supplied 8.6 ZIP
+Node syntax: npm run check PASSED
+Automated tests: 166 passed, 0 failed
+Live Discord/Render playback: not tested

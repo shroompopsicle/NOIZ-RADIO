@@ -1,0 +1,23 @@
+# NOIZ MACHINE 10.0.2 — animated cover art
+
+## Install
+The cumulative patch can be overlaid on the original 10.0.0 or the 10.0.1 repository. It includes the 10.0.1 reliability improvements. Back up your repository and Render persistent data. Extract the patch, copy its contents into the repository root preserving folders, commit, and deploy the latest commit on the existing Render service. Do not replace your environment, token, data disk or persistent JSON. No extra service, dependencies or slash commands are needed. The complete ZIP is available for a fresh source tree; do not reset your persistent data.
+
+On Render > Environment, remove the obsolete `PANEL_INLINE_VIDEO` variable (it is ignored even if left true). Optional `PANEL_ANIMATED_COVER=true` is the default. Set it to `false` to disable panel motion without disabling static artwork. The existing panel thumbnail/large/off cover setting still applies.
+
+## Behaviour
+- Resolve the explicitly named `video_cover_url` / `videoCoverUrl` field of the clip, never `video_url`, `og:video`, or a guessed MP4 path for panel art. Reject identical full-video and cover URLs. A legacy queued track missing the field can make a best-effort clip metadata lookup; share aliases without a resolved clip ID may need re-adding.
+- Immediately use the usual static artwork path; separately try to fetch the actual creator cover if present. Native GIF/WebP cover images can be attached directly; MP4 cover sources are capped at 3 MiB and converted by FFmpeg into a silent looping GIF. The input is verified as MP4, the duration is checked (maximum 15 seconds), and the frame dimensions are limited to 1920x1920. Output uses up to 10 seconds, 8 fps, 256 pixels on the longest side and a 2 MiB limit. A cover that cannot meet these budgets falls back to static art. No full-song video is downloaded or displayed for panel artwork. A short cover MP4 may still be fetched once to convert it; no MP4 is uploaded to the panel.
+- Cache successful results in memory for 30 minutes, max 12 MiB / 64 entries per station; failed lookups have a one-minute cooldown. Replays can reuse cached output. Skipping a track cancels the active animation job; stale results cannot overwrite a new track. Discord retains the existing attachment during progress updates. If uploading the animation fails, the static artwork path remains available.
+- The main player has motion; separate Now Playing announcements stay static to avoid duplicate uploads. The full-song Watch Animation buttons are removed from both. Live Studio's optional video scene now references only the dedicated short MP4 cover, not the full-length song video; it is a separate browser feature. Audio-only sources remain preferred. Legacy public playback may still need an MP4 as its audio source when no other authorized stream is available, so those songs are not broken by an art-only change.
+- Cover URLs and supported formats are based on independent Suno integration evidence, not a guaranteed public API contract. A private/unavailable or unsupported asset is not guessed or bypassed. Discord client autoplay/reduced-motion settings may show the first frame only.
+
+## Verify after deploying
+1. Confirm startup log reports 10.0.2. Test a normal cover song: the image should show, without a Watch Animation button.
+2. Play a song with an actual creator-assigned animation. It should start with a static cover then replace it with an animated image if the cover is accessible and within budget. Check Render logs for `[COVER ANIMATION] Ready`.
+3. Play a song that only has a full-length lyric video: it should show static art; no MP4 artwork attachment or video link.
+4. Verify both thumbnail and large cover modes; toggle cover off/on. Skip rapidly, then ensure the current cover belongs to the new song. Check `/audiohealth` while playing. Test a Link Only song for both privacy and playback.
+5. If Discord shows static images only, check client animation/accessibility settings. If animated covers worsen performance, set `PANEL_ANIMATED_COVER=false`, redeploy, and compare audio health.
+
+## Tests and limits
+Local syntax check and 39 automated tests (33 original to 10.0.1 plus 6 new) passed, including real FFmpeg GIF generation and rejection of a 16-second video, fixture-based metadata separation, caching, attachment persistence and static fallback. Tests were run with Node 22.16 and FFmpeg 7.1.5; the project's Node 24 Docker deployment, actual Discord rendering/autoplay, live Suno metadata and production Render performance were not verified. No performance improvement is claimed as measured in production. Roll back by reverting the upgrade commit and redeploying; persistent data format is unchanged.

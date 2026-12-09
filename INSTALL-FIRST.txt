@@ -1,0 +1,9 @@
+FAKE IT RADIO 7.4.0 — FULL SOURCE PACKAGE
+
+Read README.md first. This is a complete cumulative code release, not a hosted website.
+1. Back up the working 7.1 repo AND /data.
+2. Extract the entire ZIP; replace matching source paths using GitHub Desktop; commit and push.
+3. The existing Render Background Worker cannot serve Studio/Activity/Broadcast pages. Use a public HTTPS Web Service, and do not run two bot services with the same token.
+4. Put secrets only in Render Environment; never GitHub.
+5. Follow README.md for the version's environment flags and Discord Activity / Go Live steps.
+6. Keep your working version until Render and live Discord checks succeed.
